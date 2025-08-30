@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8">
+  <title>Spelling Game</title>
+</head>
+<body>
+  <center>
+    <h1>Spell Game</h1>
+    <p>Spell: <b>Kagat</b></p>
+
+    
+    <input type="text" id="sagot" readonly>
+    <br><br>
+
+    
+    <div id="keyboard"></div>
+    <br>
+
+    
+    <button onclick="checkAnswer()">Sagutin</button>
+    <button onclick="clearInput()">Burahin</button>
+
+    
+    <div id="result"></div>
+  </center>
+
+  <script>
+    
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lettersArray = letters.split("");
+    lettersArray.sort(() => Math.random() - 0.5);
+    const keyboardDiv = document.getElementById("keyboard");
+    const sagotInput = document.getElementById("sagot");
+
+    
+    for (let char of letters) {
+      const btn = document.createElement("button");
+      btn.textContent = char;
+      btn.onclick = () => sagotInput.value += char.toLowerCase();
+      keyboardDiv.appendChild(btn);
+    }
+
+    
+    function checkAnswer() {
+      const answer = sagotInput.value.trim().toLowerCase();
+      const result = document.getElementById("result");
+
+      if (answer === "kagat") {
+        result.innerHTML = `
+          <h2>Tama! 🎉</h2>
+          <iframe width="500" height="400" src="kagat.mp4" frameborder="0" allowfullscreen></iframe>
+        `;
+      } else {
+        result.innerHTML = "<h2>You spell It wrong.</h2>";
+      }
+    }
+
+    
+    function clearInput() {
+      sagotInput.value = "";
+      document.getElementById("result").innerHTML = "";
+    }
+  </script>
+</body>
+</html>
+
